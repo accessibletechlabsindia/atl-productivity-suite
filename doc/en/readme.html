@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATL Productivity Suite - Version 2.2.0 Documentation</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: auto; padding: 20px; background-color: #f4f7f9; }
+        header { background: #002b5e; color: #ffffff; padding: 32px; text-align: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        h1 { margin: 0; font-size: 2.4em; letter-spacing: 0.5px; }
+        h2 { color: #002b5e; border-bottom: 2px solid #002b5e; padding-bottom: 5px; margin-top: 32px; font-size: 1.6em; }
+        h3 { color: #b01010; margin-top: 22px; font-size: 1.25em; }
+        .card { background: #ffffff; padding: 22px; margin: 18px 0; border-radius: 8px; border-left: 6px solid #002b5e; box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+        .update-card { background: #eef2f7; padding: 22px; margin: 18px 0; border-radius: 8px; border-left: 6px solid #b01010; box-shadow: 0 3px 6px rgba(0,0,0,0.08); }
+        code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-weight: bold; color: #901010; }
+        table { width: 100%; border-collapse: collapse; background: #ffffff; margin-top: 15px; }
+        thead tr { background: #002b5e; color: #ffffff; text-align: left; }
+        th, td { padding: 12px; border: 1px solid #ccc; }
+        footer { text-align: center; margin-top: 50px; font-size: 0.95em; color: #555; padding-top: 20px; border-top: 1px solid #ccc; }
+        a { color: #002b5e; font-weight: bold; }
+        a:hover { color: #b01010; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ATL Productivity Suite v2.2.0</h1>
+    <p>Privacy-First, Screen-Reader-Optimized Productivity Toolkit for NVDA</p>
+    <p>Compatibility: NVDA 2021.1 to 2026.3 (tested on NVDA 2026.3.3 64-bit)</p>
+</header>
+
+<main>
+    <section>
+        <h2>Overview</h2>
+        <p>The <strong>ATL Productivity Suite</strong> is a global plugin for NVDA developed by <strong>Accessible Tech Labs India</strong>. Version 2.2.0 streamlines the suite to 7 fast, local utilities plus a built-in <strong>View Shortcuts</strong> hub accessible through the ATL Master Menu (<code>NVDA+Shift+M</code>). User settings are safely persisted in NVDA's user configuration directory so your data survives add-on updates.</p>
+    </section>
+
+    <section class="update-card">
+        <h2>What's New in Version 2.2.0</h2>
+        <ul>
+            <li><strong>Streamlined Suite:</strong> Removed the Sentinel Security Scanner and About Manager modules, and removed the duplicate Stopwatch entry from Alarm Manager (Stopwatch stays in Master Menu item 2).</li>
+            <li><strong>Built-In View Shortcuts:</strong> Added <strong>View Shortcuts</strong> directly in the Master Menu (item 8) and via <code>NVDA+Shift+O</code>.</li>
+            <li><strong>Centralized Settings &amp; Quick Menu Button:</strong> Added an <strong>Open ATL Master Menu</strong> button and moved official website, donation/support (UPI - India only), helpdesk, YouTube, Telegram, WhatsApp, and email links into <strong>NVDA Menu -&gt; Preferences -&gt; Settings -&gt; ATL Productivity Suite</strong>.</li>
+            <li><strong>Updated Official Domain &amp; Fixed Support Link:</strong> Migrated links to <a href="https://accessibletechlabsindia.org/">Visit Official Website</a>, fixed the donation link to <a href="https://accessibletechlabsindia.org/support">Support Us / Donate</a>, and updated helpdesk to <a href="https://accessibletechlabsindia.org/contact">Contact &amp; Support Helpdesk</a>.</li>
+            <li><strong>Clean Package Layout:</strong> Moved plugin code into <code>globalPlugins/atl_productivity_suite/</code>, eliminating the NVDA startup error for <code>atl_logic</code>.</li>
+            <li><strong>Safe Settings Persistence:</strong> Thread-safe, atomic UTF-8 JSON storage under NVDA's <code>userConfigPath</code> with corrupt-file backup (<code>.corrupt</code>) and automatic one-time migration from legacy settings files.</li>
+            <li><strong>Smart Workspace Launcher Fixes:</strong> Fixed missing <code>tones</code> crash, improved URL/file/localhost detection, added launch-failure reporting, removed redundant disk reload, and added <strong>View / Remove Items</strong>.</li>
+            <li><strong>Power Manager Fixes:</strong> Fixed future <code>Once</code> tasks, midnight warnings, added <strong>Cancel This Task</strong> and live per-second abortable countdown dialogs, fixed false aborted speech, improved conflict checks, added weekday/monthday pickers, defaulted to graceful shutdown/restart, added error logging, and switched to 64-bit safe <code>SetSuspendState(0, 0, 0)</code>.</li>
+            <li><strong>Alarm Manager Fixes:</strong> Fixed custom MP3 validation, preserved ringtones on edit, stopped audio when editing, prevented unstopped <code>Once</code> repeats, cleaned up missed <code>Once</code> alarms, fixed midnight alerts, added a short initial TTS grace delay with auto-stop, added weekday/monthday pickers, and labeled all controls.</li>
+            <li><strong>System Health Dashboard Fixes:</strong> Fixed standard-user elevated report permissions (inheriting user ACLs via <code>os.mkdir()</code> inside <code>%TEMP%</code>), kept UAC prompts in the foreground, opened <code>LoadingDialog</code> after UAC approval, added read retries, full PowerShell path, GUI-safe stdio handles, <code>nvda.log</code> error logging, real S.M.A.R.T. checks (<code>Type: SSD</code>, <code>OK (No Predictive Failure)</code>), honest Standard vs Deep output, overlap protection, and accurate RAM/VRAM/battery/IPv4/BSOD reporting.</li>
+            <li><strong>Stopwatch &amp; Pomodoro Fixes:</strong> Unified into a single shared instance, switched both Standard and Pomodoro durations to <code>time.monotonic()</code>, prevented duplicate Pomodoro threads, and added <strong>Check Elapsed/Remaining Time</strong>.</li>
+            <li><strong>Smart Search Hub Fixes:</strong> Fixed false URL detection (e.g., <code>python3.13</code>, <code>node.js</code>, <code>v2.1.0</code>, emails), persisted <strong>Clear History</strong> immediately, added an explicit <strong>Paste Clipboard</strong> button, updated <strong>X (Twitter)</strong>, and used <code>quote_plus</code> encoding.</li>
+            <li><strong>Weather Assistant Fixes:</strong> Added 7 missing WMO winter codes, fixed <code>None</code> wind-direction crashes, added city disambiguation, separated network errors from missing cities, validated default cities, localized messages and UI menus/dialogs in English and Hindi, preserved city names containing dots (such as St. Louis), defaulted to NVDA language (or English), and added a copyable report dialog from the menu.</li>
+            <li><strong>Lifecycle &amp; Packaging Cleanup:</strong> Properly stopped all background threads and audio on reload/exit, guarded secure screens, set <code>scriptCategory = "ATL Productivity Suite"</code>, added <code>prePopup()</code>/<code>postPopup()</code> focus handling, removed unused <code>addonIcon.png</code>, and moved help docs to <code>doc/en/readme.html</code>.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Core Utilities</h2>
+        <ul>
+            <li><strong>Alarm Manager:</strong> Custom MP3 ringtones, snooze, Once/Daily/Weekly/Monthly schedules with weekday and day-of-month selection, 1-minute warning alerts, and NVDA voice announcements that stop automatically when the alarm ends.</li>
+            <li><strong>ATL Precision Stopwatch:</strong> Standard Stopwatch with lap recording and elapsed-time checks, plus Pomodoro Focus Mode (25m work / 5m break) with remaining-time checks and session history.</li>
+            <li><strong>ATL Smart Search Hub:</strong> Search across Google, YouTube, Wikipedia, Amazon, Stack Overflow, GitHub, Bing, DuckDuckGo, Reddit, and X (Twitter) using prefixes (<code>g:</code>, <code>yt:</code>, <code>w:</code>, <code>a:</code>, <code>so:</code>, <code>gh:</code>, <code>b:</code>, <code>ddg:</code>, <code>r:</code>, <code>t:</code>, <code>x:</code>), persistent history, and an explicit <strong>Paste Clipboard</strong> button.</li>
+            <li><strong>ATL Smart Weather Assistant:</strong> Bilingual (English and Hindi) weather reports via Open-Meteo with city disambiguation, validated default cities, full winter WMO code coverage, and browseable copyable reports from the menu.</li>
+            <li><strong>ATL System Health Dashboard:</strong> Standard and Administrator Deep Scan modes covering OS, boot time, stability, BSOD events, CPU, RAM, motherboard/BIOS, GPU VRAM, storage and S.M.A.R.T. health, battery wear, network IPv4/IPv6, startup apps, and antivirus engines.</li>
+            <li><strong>Power Manager:</strong> Schedule Shutdown, Restart, or Sleep with pre-action warnings, 5-minute conflict checks for overlapping days, an abortable 10-second countdown dialog, and optional force-close control.</li>
+            <li><strong>Smart Workspace Launcher (10 Slots):</strong> Attach applications, folders, web links, and 49 Windows Settings URIs to slots 0 to 9. Launch items sequentially with a 1-second gap, inspect or remove individual items, and receive error notifications if any target fails.</li>
+            <li><strong>View Shortcuts:</strong> View the exact shortcut reference directly from the Master Menu or <code>NVDA+Shift+O</code>.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Keyboard Shortcuts &amp; Gestures</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Action / Tool</th>
+                    <th scope="col">Shortcut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Open ATL Master Menu</strong></td><td><code>NVDA+Shift+M</code></td></tr>
+                <tr><td>Alarm Manager</td><td><code>NVDA+Shift+A</code></td></tr>
+                <tr><td>ATL Smart Search Hub</td><td><code>NVDA+Shift+G</code></td></tr>
+                <tr><td>ATL System Health Dashboard</td><td><code>NVDA+Shift+H</code></td></tr>
+                <tr><td>View Shortcuts</td><td><code>NVDA+Shift+O</code></td></tr>
+                <tr><td>Power Manager</td><td><code>NVDA+Shift+P</code></td></tr>
+                <tr><td>Smart Workspace Launcher Config</td><td><code>NVDA+Shift+Q</code></td></tr>
+                <tr><td>ATL Smart Weather Assistant</td><td><code>NVDA+Shift+W</code></td></tr>
+                <tr><td>Launch Workspaces 1 to 9</td><td><code>NVDA+Windows+1</code> to <code>NVDA+Windows+9</code></td></tr>
+                <tr><td>Launch Workspace 10 (0)</td><td><code>NVDA+Windows+0</code></td></tr>
+            </tbody>
+        </table>
+        <p>Customize any shortcut under <strong>NVDA Menu -&gt; Preferences -&gt; Input Gestures -&gt; ATL Productivity Suite</strong>. ATL Precision Stopwatch is available via Master Menu item 2.</p>
+    </section>
+
+    <section class="card">
+        <h2>Support, Community &amp; Contact</h2>
+        <p>All links are also available inside <strong>NVDA Menu -&gt; Preferences -&gt; Settings -&gt; ATL Productivity Suite</strong>.</p>
+        <ul>
+            <li><a href="https://accessibletechlabsindia.org/">Visit Official Website</a></li>
+            <li><a href="https://accessibletechlabsindia.org/support">Support Us / Donate (UPI - India only)</a></li>
+            <li><a href="https://accessibletechlabsindia.org/contact">Contact &amp; Support Helpdesk</a></li>
+            <li><a href="https://www.youtube.com/channel/UCMEfIGRzJdBMYqWVaUhEnFw">Accessible Tech Labs India YouTube Channel</a></li>
+            <li><a href="https://telegram.me/+9hXlRWT6SVVhMjY9">Join Official Telegram Channel</a></li>
+            <li><a href="https://telegram.me/+919352815634">Contact Developer on Telegram</a></li>
+            <li><a href="https://wa.me/919352815634">Contact via WhatsApp</a></li>
+            <li><a href="mailto:kirshnakumar6644@gmail.com">Email Developer (Gmail)</a></li>
+            <li><a href="mailto:accessibletechlabsindia@outlook.com">Email Support (Outlook)</a></li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Krishna Kumar (Accessible Tech Labs India). Licensed under GNU General Public License v2.0.</p>
+</footer>
+
+</body>
+</html>
